@@ -1,0 +1,45 @@
+name: Shorts
+
+options:
+  bundleIdPrefix: com.nexuskmt
+  developmentLanguage: en
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_LANGUAGE: en
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1,2"
+
+targets:
+  Shorts:
+    type: application
+    platform: iOS
+    sources:
+      - path: Shorts
+        excludes:
+          - Info.plist
+    settings:
+      base:
+        PRODUCT_NAME: Shorts
+        PRODUCT_BUNDLE_IDENTIFIER: com.nexuskmt.shorts
+        INFOPLIST_FILE: Shorts/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGN_IDENTITY: ""
+
+schemes:
+  Shorts:
+    build:
+      targets:
+        Shorts: all
+    run:
+      config: Debug
+    archive:
+      config: Release
