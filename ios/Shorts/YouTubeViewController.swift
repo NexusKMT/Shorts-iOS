@@ -7,6 +7,9 @@ final class YouTubeViewController: UIViewController {
     private let webView: WKWebView = {
         let configuration = WKWebViewConfiguration()
         configuration.allowsInlineMediaPlayback = true
+        if #available(iOS 15.4, *) {
+            configuration.preferences.isElementFullscreenEnabled = true
+        }
         return WKWebView(frame: .zero, configuration: configuration)
     }()
 
